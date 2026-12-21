@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <link rel="stylesheet" href="../public/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navlogo">
+                <a href="#">Logo</a>
+            </div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="#">Product</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="card">
+        <% if (product && product.length > 0) { %>
+      <% product.forEach((item) => { %>
+        <div class="product-card">
+          <% if (item.id) { %>
+            <span><%= item.id %></span>
+          <% } %>
+          <h3><%= item.pname %></h3>
+          <p><%= item.price %></p>
+          </div>
+      <% }) %>
+    <% } else { %>
+      <p>No product available.</p>
+    <% } %>
+    </section>
+</body>
+</html>
